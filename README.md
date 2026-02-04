@@ -39,6 +39,7 @@ This uses the embedded Derby database (no external database required):
 podman volume create hive-data
 podman run -d `
   --name hiveserver2 `
+  --restart unless-stopped `
   --network hive-network `
   -p 10000:10000 `
   -p 10001:10001 `
@@ -47,17 +48,15 @@ podman run -d `
   -e SERVICE_NAME=hiveserver2 `
   -e SERVICE_OPTS="-Dhive.server2.thrift.http.port=10001 -Dhive.server2.thrift.port=10000 -Dhive.server2.transport.mode=all" `
   apache/hive:4.0.0
+
+# 4. Wait for it to start
+timeout /t 30
 ```
 
 **Note:** Use backticks (`) for line continuation in PowerShell.
 
-### Step 3: Wait for Services to Start
-```powershell
-# Wait 30 seconds for HiveServer2 to fully initialize
-timeout /t 30
-```
 
-### Step 4: Verify Container is Running
+### Step 3: Verify Container is Running
 ```powershell
 podman ps
 ```
