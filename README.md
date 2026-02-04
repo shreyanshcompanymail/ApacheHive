@@ -286,5 +286,11 @@ Just double-check that the **port number matches the one configured in Apache Hi
 For an **HTTP connection**, first change the server to `localhost` then you only need to add the **proxy server** and **proxy port** while creating the connection.  
 After configuring these, the JDBC connection will work over HTTP without any additional changes.
 
+Figure: Wireshark
+![Hive Setup Screenshot 1](https://github.com/user-attachments/assets/d8949c4a-d2a5-4f0b-80a6-4645610f30e8)
+
+Figure: Fiddler
+![Hive Setup Screenshot 2](https://github.com/user-attachments/assets/303ec64d-a51e-4de1-8a2f-8d2cc6d783ac)
+
 
 
