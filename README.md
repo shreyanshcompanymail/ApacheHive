@@ -242,39 +242,6 @@ podman logs hiveserver2 -f
 
 ---
 
-## Daily Workflow
-
-### Morning - Start Your Work
-```powershell
-# Start the container (if stopped)
-podman start hiveserver2
-
-# Wait for it to be ready
-timeout /t 30
-
-# Connect and start working
-podman exec -it hiveserver2 /opt/hive/bin/beeline -u jdbc:hive2://localhost:10000/default
-```
-
-### Evening - Stop Your Work
-```powershell
-# Exit Beeline (inside the session)
-!quit
-
-# Stop the container to free resources
-podman stop hiveserver2
-```
-
-### Next Day - Resume Work
-```powershell
-# Start the container (your data is preserved!)
-podman start hiveserver2
-timeout /t 30
-
-# Continue where you left off
-podman exec -it hiveserver2 /opt/hive/bin/beeline -u jdbc:hive2://localhost:10000/default
-```
-
 ## JDBC Connection Notes
 
 ### Binary Mode (Thrift)
